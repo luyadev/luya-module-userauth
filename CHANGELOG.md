@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org/).
 In order to read more about upgrading and BC breaks have a look at the [UPGRADE Document](UPGRADE.md).
 
+## 1.1.3 (29. December 2026)
+
++ Security fix: Protected pages are no longer rendered for guests, the request ends with the redirect to the login page. The page setting "Caching" must be switched off for protected pages.
+
 ## 1.1.2 (14. Dez 2023)
 
 + Updated tests and GitHub workflow Actions.

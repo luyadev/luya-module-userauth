@@ -38,8 +38,8 @@ class UserAuthProtection extends CheckboxProperty
             // find the nav item to redirect from config
             $navItem = Yii::$app->menu->find()->where([QueryOperatorFieldInterface::FIELD_NAVID => Config::get(Module::USERAUTH_CONFIG_REDIRECT_NAV_ID)])->with(['hidden'])->one();
 
-            // redirect to the given nav item
-            return Yii::$app->response->redirect($navItem->absoluteLink . '?redir=' . urlencode($event->menu->absoluteLink));
+            // redirect to the given nav item and end the request, otherwise the protected page is rendered into the body of the redirect
+            Yii::$app->end(0, Yii::$app->response->redirect($navItem->absoluteLink . '?redir=' . urlencode($event->menu->absoluteLink)));
         }
     }
 
